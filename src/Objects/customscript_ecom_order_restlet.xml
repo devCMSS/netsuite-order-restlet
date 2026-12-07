@@ -1,0 +1,57 @@
+<restlet scriptid="customscript_ecom_order_restlet">
+  <description>Creates sales orders from storefront orders (idempotent on externalId) and reports their sync status.</description>
+  <isinactive>F</isinactive>
+  <name>E-commerce Order RESTlet</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/ecom-sync/order_restlet.js]</scriptfile>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_ecom_rl_currency_map">
+      <accesslevel>2</accesslevel>
+      <defaultvalue>{"USD":"1"}</defaultvalue>
+      <description>JSON object mapping ISO 4217 codes to NetSuite currency internal ids, e.g. {"USD":"1","EUR":"4"}. Orders in other currencies are rejected with VALIDATION.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXTAREA</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>T</ismandatory>
+      <label>Currency Map (JSON)</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_rl_subsidiary">
+      <accesslevel>2</accesslevel>
+      <description>Internal id of the subsidiary for new customers (OneWorld accounts). Leave empty otherwise.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>Default Subsidiary (internal id)</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_rl_ship_method">
+      <accesslevel>2</accesslevel>
+      <description>Internal id of the shipping item used for storefront orders. Leave empty to use the customer default.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>Ship Method (internal id)</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+  </scriptcustomfields>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_ecom_order_restlet">
+      <allemployees>F</allemployees>
+      <allpartners>F</allpartners>
+      <allroles>F</allroles>
+      <audslctrole></audslctrole>
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <status>RELEASED</status>
+      <title>E-commerce Order RESTlet</title>
+    </scriptdeployment>
+  </scriptdeployments>
+</restlet>

@@ -1,0 +1,10 @@
+node_modules/
+coverage/
+*.log
+.DS_Store
+Thumbs.db
+
+# SuiteCloud CLI account credentials and local auth state
+project.json
+.sdf
+.suitecloud-sdk/

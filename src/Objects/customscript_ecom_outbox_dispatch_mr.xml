@@ -1,0 +1,68 @@
+<mapreducescript scriptid="customscript_ecom_outbox_dispatch_mr">
+  <description>Delivers due customrecord_ecom_outbox rows to the fulfillment callback as HMAC-signed HTTPS POSTs, with exponential backoff and a dead-letter status.</description>
+  <isinactive>F</isinactive>
+  <name>E-commerce Outbox Dispatcher MR</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/ecom-sync/outbox_dispatch_mr.js]</scriptfile>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_ecom_od_callback_url">
+      <accesslevel>2</accesslevel>
+      <description>HTTPS endpoint that receives order.fulfilled events (the AWS Lambda fulfillment callback).</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>URL</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>T</ismandatory>
+      <label>Callback URL</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_od_secret_id">
+      <accesslevel>2</accesslevel>
+      <defaultvalue>custsecret_ecom_callback_hmac</defaultvalue>
+      <description>Script id of the API Secret (Setup > Company > API Secrets) holding the HMAC key. The secret value itself is never stored here.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>T</ismandatory>
+      <label>HMAC API Secret Id</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_od_max_attempts">
+      <accesslevel>2</accesslevel>
+      <defaultvalue>8</defaultvalue>
+      <description>Attempts before a row is marked DEAD.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>INTEGER</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>Max Attempts</label>
+      <minvalue>1</minvalue>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+  </scriptcustomfields>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_ecom_outbox_dispatch_mr">
+      <buffersize>1</buffersize>
+      <concurrencylimit>2</concurrencylimit>
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <queueallstagesatonce>T</queueallstagesatonce>
+      <runasrole>ADMINISTRATOR</runasrole>
+      <status>SCHEDULED</status>
+      <title>E-commerce Outbox Dispatcher (every 15 min)</title>
+      <yieldaftermins>60</yieldaftermins>
+      <recurrence>
+        <daily>
+          <everyxdays>1</everyxdays>
+          <repeat>PT15M</repeat>
+          <startdate>2026-01-01</startdate>
+          <starttime>00:00:00Z</starttime>
+        </daily>
+      </recurrence>
+    </scriptdeployment>
+  </scriptdeployments>
+</mapreducescript>

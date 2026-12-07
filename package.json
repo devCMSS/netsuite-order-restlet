@@ -1,0 +1,37 @@
+{
+  "name": "netsuite-order-restlet",
+  "version": "1.0.0",
+  "description": "SuiteScript 2.1 SDF project: RESTlet for idempotent e-commerce order import, fulfillment outbox and Map/Reduce dispatchers for a Magento/Shopify to NetSuite sync.",
+  "private": true,
+  "license": "MIT",
+  "author": "Caio Monteiro",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/devCMSS/netsuite-order-restlet.git"
+  },
+  "keywords": [
+    "netsuite",
+    "suitescript",
+    "sdf",
+    "restlet",
+    "map-reduce",
+    "integration",
+    "shopify",
+    "magento"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "jest",
+    "test:coverage": "jest --coverage",
+    "lint": "eslint ."
+  },
+  "devDependencies": {
+    "@eslint/js": "^10.0.1",
+    "eslint": "^10.16.0",
+    "eslint-plugin-suitescript": "^3.0.0",
+    "globals": "^17.15.0",
+    "jest": "^30.5.2"
+  }
+}

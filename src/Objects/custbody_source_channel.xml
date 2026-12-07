@@ -1,0 +1,17 @@
+<transactionbodycustomfield scriptid="custbody_source_channel">
+  <accesslevel>2</accesslevel>
+  <applyformatting>F</applyformatting>
+  <bodysale>T</bodysale>
+  <checkspelling>F</checkspelling>
+  <defaultchecked>F</defaultchecked>
+  <description>Storefront that originated the order (magento or shopify). Set by the e-commerce order RESTlet; read by the fulfillment User Event to decide whether to notify the storefront.</description>
+  <displaytype>NORMAL</displaytype>
+  <fieldtype>TEXT</fieldtype>
+  <isformula>F</isformula>
+  <ismandatory>F</ismandatory>
+  <label>Source Channel</label>
+  <maxlength>32</maxlength>
+  <searchlevel>2</searchlevel>
+  <showinlist>T</showinlist>
+  <storevalue>T</storevalue>
+</transactionbodycustomfield>

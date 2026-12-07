@@ -1,0 +1,80 @@
+<mapreducescript scriptid="customscript_ecom_inventory_sync_mr">
+  <description>Pushes available quantity per SKU to the e-commerce inventory endpoint in HMAC-signed batches.</description>
+  <isinactive>F</isinactive>
+  <name>E-commerce Inventory Sync MR</name>
+  <notifyadmins>F</notifyadmins>
+  <notifyemails></notifyemails>
+  <notifyowner>T</notifyowner>
+  <scriptfile>[/SuiteScripts/ecom-sync/inventory_sync_mr.js]</scriptfile>
+  <scriptcustomfields>
+    <scriptcustomfield scriptid="custscript_ecom_inv_endpoint_url">
+      <accesslevel>2</accesslevel>
+      <description>HTTPS endpoint that receives inventory batches (the AWS Lambda inventory handler).</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>URL</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>T</ismandatory>
+      <label>Inventory Endpoint URL</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_inv_secret_id">
+      <accesslevel>2</accesslevel>
+      <defaultvalue>custsecret_ecom_inventory_hmac</defaultvalue>
+      <description>Script id of the API Secret holding the HMAC key for the inventory endpoint.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>T</ismandatory>
+      <label>HMAC API Secret Id</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_inv_saved_search">
+      <accesslevel>2</accesslevel>
+      <description>Optional saved search id (e.g. customsearch_ecom_inventory). Must return the itemid and quantityavailable columns. Empty = all active inventory items.</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>TEXT</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>Inventory Saved Search Id</label>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+    <scriptcustomfield scriptid="custscript_ecom_inv_batch_size">
+      <accesslevel>2</accesslevel>
+      <defaultvalue>100</defaultvalue>
+      <description>SKUs per POST (1-500).</description>
+      <displaytype>NORMAL</displaytype>
+      <fieldtype>INTEGER</fieldtype>
+      <isformula>F</isformula>
+      <ismandatory>F</ismandatory>
+      <label>Batch Size</label>
+      <maxvalue>500</maxvalue>
+      <minvalue>1</minvalue>
+      <searchlevel>2</searchlevel>
+      <storevalue>T</storevalue>
+    </scriptcustomfield>
+  </scriptcustomfields>
+  <scriptdeployments>
+    <scriptdeployment scriptid="customdeploy_ecom_inventory_sync_mr">
+      <buffersize>1</buffersize>
+      <concurrencylimit>2</concurrencylimit>
+      <isdeployed>T</isdeployed>
+      <loglevel>AUDIT</loglevel>
+      <queueallstagesatonce>T</queueallstagesatonce>
+      <runasrole>ADMINISTRATOR</runasrole>
+      <status>SCHEDULED</status>
+      <title>E-commerce Inventory Sync (hourly)</title>
+      <yieldaftermins>60</yieldaftermins>
+      <recurrence>
+        <daily>
+          <everyxdays>1</everyxdays>
+          <repeat>PT1H</repeat>
+          <startdate>2026-01-01</startdate>
+          <starttime>00:30:00Z</starttime>
+        </daily>
+      </recurrence>
+    </scriptdeployment>
+  </scriptdeployments>
+</mapreducescript>
